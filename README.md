@@ -45,6 +45,12 @@
             background-size: 20px 20px;
             background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
         }
+        html, body {
+            height: auto !important;
+            min-height: 100vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden overflow-y-auto">
