@@ -47,7 +47,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col lg:h-screen lg:overflow-hidden">
+<body class="min-h-screen flex flex-col overflow-x-hidden overflow-y-auto">
 
     <!-- Üst Menü (Header) -->
     <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex items-center justify-between shrink-0 z-20">
@@ -74,10 +74,10 @@
     </header>
 
     <!-- Ana Çalışma Alanı -->
-    <div class="flex-1 flex flex-col-reverse lg:flex-row lg:overflow-hidden">
+    <div class="flex-1 flex flex-col-reverse lg:flex-row">
 
         <!-- SOL PANEL: Ayarlar ve Kontroller -->
-        <aside class="w-full lg:w-[400px] xl:w-[430px] bg-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col lg:h-full overflow-hidden shrink-0">
+        <aside class="w-full lg:w-[400px] xl:w-[430px] bg-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col lg:min-h-[calc(100vh-110px)] shrink-0">
             
             <!-- Sekme Başlıkları -->
             <div class="grid grid-cols-4 bg-slate-950/60 border-b border-slate-800 p-1.5 gap-1 shrink-0">
@@ -100,7 +100,7 @@
             </div>
 
             <!-- Sekme İçerikleri -->
-            <div class="flex-1 overflow-y-auto p-4 space-y-5">
+            <div class="flex-1 p-4 space-y-5">
 
                 <!-- 1. SEKME: İÇERİK -->
                 <div id="tab-content" class="tab-panel space-y-4">
@@ -350,7 +350,7 @@
         </aside>
 
         <!-- SAĞ PANEL: Canlı Önizleme (Canvas) -->
-        <main class="flex-1 bg-slate-950 canvas-checkerboard flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden min-h-[380px]">
+        <main class="flex-1 bg-slate-950 canvas-checkerboard flex flex-col items-center justify-center p-4 sm:p-8 relative min-h-[420px]">
             <div class="w-full h-full flex items-center justify-center relative">
                 <canvas id="designCanvas" class="max-w-full max-h-[65vh] lg:max-h-[82vh] w-auto h-auto rounded-xl shadow-2xl shadow-black/70 ring-1 ring-white/10 transition-all duration-200"></canvas>
             </div>
@@ -892,15 +892,16 @@
 
             // 7. Ana Başlık
             ctx.save();
-            ctx.font = `700 ${titleSize}px ${state.fontFamily}`;
+            ctx.font = `800 ${titleSize}px ${state.fontFamily}`;
             ctx.fillStyle = pal.text;
             ctx.textAlign = state.textAlign;
             ctx.textBaseline = 'top';
-            ctx.shadowColor = 'rgba(0,0,0,0.45)';
-            ctx.shadowBlur = 18 * baseScale;
+            ctx.shadowColor = 'rgba(0,0,0,0.65)';
+            ctx.shadowBlur = 24 * baseScale;
+            ctx.shadowOffsetY = 6 * baseScale;
             titleLines.forEach(line => {
                 ctx.fillText(line, textX, curY);
-                curY += titleSize * 1.18;
+                curY += titleSize * 1.24;
             });
             ctx.restore();
 
