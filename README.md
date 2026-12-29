@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -44,18 +45,12 @@
             background-size: 20px 20px;
             background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
         }
-        html, body {
-            height: auto !important;
-            min-height: 100vh !important;
-            overflow-y: auto !important;
-            overflow-x: hidden !important;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden overflow-y-auto">
 
     <!-- Üst Menü (Header) -->
-    <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex items-center justify-between shrink-0 z-20">
+    <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex items-center justify-between shrink-0 z-20 sticky top-0">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center shadow-lg">
                 <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
@@ -82,7 +77,7 @@
     <div class="flex-1 flex flex-col-reverse lg:flex-row">
 
         <!-- SOL PANEL: Ayarlar ve Kontroller -->
-        <aside class="w-full lg:w-[400px] xl:w-[430px] bg-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col lg:min-h-[calc(100vh-110px)] shrink-0">
+        <aside class="w-full lg:w-[400px] xl:w-[430px] bg-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col shrink-0">
             
             <!-- Sekme Başlıkları -->
             <div class="grid grid-cols-4 bg-slate-950/60 border-b border-slate-800 p-1.5 gap-1 shrink-0">
@@ -503,101 +498,98 @@
                 filters: { brightness: 100, contrast: 118, saturate: 95, grayscale: 0, sepia: 18, blur: 0, overlayOpacity: 0.45, vignette: 40 }
             },
             {
-                id: 'ozel',
-                name: 'Özel Duyuru / Tebrik',
+                id: 'custom',
+                name: 'Özel Gün / Kendi Konunuz',
                 date: 'ÖZEL GÜN',
-                title: 'Önemli Duyuru',
-                subtitle: 'Kendi mesajınızı buraya yazarak tasarımınızı anında özelleştirebilirsiniz.',
-                palette: 'emerald',
-                decor: 'none',
-                filters: { brightness: 100, contrast: 100, saturate: 100, grayscale: 0, sepia: 0, blur: 0, overlayOpacity: 0.45, vignette: 25 }
+                title: 'Anlamlı Bir Gün, Güzel Bir Mesaj',
+                subtitle: 'Kendi metninizi ve fotoğrafınızı ekleyerek saniyeler içinde profesyonel tasarım oluşturun.',
+                palette: 'goldNavy',
+                decor: 'sparkle',
+                filters: { brightness: 100, contrast: 100, saturate: 100, grayscale: 0, sepia: 0, blur: 0, overlayOpacity: 0.45, vignette: 30 }
             }
         ];
 
         // Renk Paletleri
         const PALETTES = {
             redWhite: {
-                name: 'Kırmızı - Beyaz',
-                bg1: '#7f1d1d',
-                bg2: '#1f0909',
+                name: 'Kırmızı / Beyaz',
+                bg1: '#450a0a', bg2: '#7f1d1d',
                 accent: '#ef4444',
                 text: '#ffffff',
-                subtext: '#f1f5f9',
-                overlayColor: '15, 5, 5'
+                subtext: '#fecaca',
+                overlay: 'rgba(69, 10, 10, '
             },
             goldNavy: {
-                name: 'Altın - Lacivert',
-                bg1: '#1e3a8a',
-                bg2: '#0b1120',
+                name: 'Lacivert / Altın',
+                bg1: '#0f172a', bg2: '#1e3a8a',
                 accent: '#f59e0b',
-                text: '#ffffff',
-                subtext: '#e2e8f0',
-                overlayColor: '10, 15, 35'
-            },
-            pastel: {
-                name: 'Pastel & Zarif',
-                bg1: '#831843',
-                bg2: '#1e1b4b',
-                accent: '#f472b6',
-                text: '#fff1f2',
-                subtext: '#fce7f3',
-                overlayColor: '30, 15, 35'
+                text: '#f8fafc',
+                subtext: '#cbd5e1',
+                overlay: 'rgba(15, 23, 42, '
             },
             monochrome: {
-                name: 'Siyah - Beyaz Anma',
-                bg1: '#27272a',
-                bg2: '#09090b',
+                name: 'Siyah / Beyaz',
+                bg1: '#09090b', bg2: '#27272a',
                 accent: '#e4e4e7',
                 text: '#ffffff',
-                subtext: '#d4d4d8',
-                overlayColor: '9, 9, 11'
+                subtext: '#a1a1aa',
+                overlay: 'rgba(9, 9, 11, '
             },
             emerald: {
-                name: 'Zümrüt Yeşili',
-                bg1: '#065f46',
-                bg2: '#022c22',
-                accent: '#34d399',
+                name: 'Zümrüt / Altın',
+                bg1: '#022c22', bg2: '#065f46',
+                accent: '#10b981',
                 text: '#ecfdf5',
-                subtext: '#d1fae5',
-                overlayColor: '2, 24, 18'
+                subtext: '#a7f3d0',
+                overlay: 'rgba(2, 44, 34, '
+            },
+            pastel: {
+                name: 'Mürdüm / Gül',
+                bg1: '#2e1065', bg2: '#701a75',
+                accent: '#f472b6',
+                text: '#fdf2f8',
+                subtext: '#f5d0fe',
+                overlay: 'rgba(46, 16, 101, '
             }
         };
 
         // Format Boyutları
         const FORMATS = {
             square: { width: 1080, height: 1080, label: '1080 × 1080 px (1:1 Instagram Gönderisi)' },
-            story:  { width: 1080, height: 1920, label: '1080 × 1920 px (9:16 Hikaye / Reels)' },
-            banner: { width: 1200, height: 675,  label: '1200 × 675 px (16:9 Yatay Banner)' }
+            story: { width: 1080, height: 1920, label: '1080 × 1920 px (9:16 Hikaye / Reels)' },
+            banner: { width: 1200, height: 675, label: '1200 × 675 px (16:9 Web / X Banner)' }
         };
 
         // Uygulama Durumu (State)
         const state = {
-            occasion: '29ekim',
-            date: '29 EKİM',
+            occasionId: '29ekim',
+            dateText: '29 EKİM',
             title: 'Cumhuriyet Bayramımız Kutlu Olsun',
             subtitle: 'Cumhuriyetimizin ışığında, birlik ve beraberlik içinde nice aydınlık yarınlara.',
-            brand: '',
+            brandText: '',
             format: 'square',
             layout: 'dark',
-            palette: 'redWhite',
+            paletteId: 'redWhite',
             accentColor: '#ef4444',
             fontFamily: "'Montserrat', sans-serif",
-            fontSizeScale: 1,
             textAlign: 'center',
+            fontSizeScale: 100,
             showFrame: true,
             showDivider: true,
             showBadge: true,
-            photo: null,
-            photoMode: 'background', // background | framed
-            zoom: 1,
+            decor: 'stars',
+            // Fotoğraf ayarları
+            image: null,
+            photoMode: 'background',
+            zoom: 100,
             offsetX: 0,
             offsetY: 0,
-            overlayOpacity: 0.5,
-            vignette: 30,
-            decor: 'stars',
-            brightness: 100,
-            contrast: 100,
-            saturate: 100,
+            // Efekt ve Filtreler
+            overlayOpacity: 0.42,
+            vignette: 35,
+            brightness: 108,
+            contrast: 112,
+            saturate: 120,
             grayscale: 0,
             sepia: 0,
             blur: 0
@@ -606,420 +598,72 @@
         const canvas = document.getElementById('designCanvas');
         const ctx = canvas.getContext('2d');
 
-        // Toast Bildirim Fonksiyonu
+        // Bildirim gösterme
+        let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').textContent = msg;
             toast.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2500);
+            }, 2600);
         }
 
-        // Metni Canvas içine satırlara bölerek yazma (Word Wrap)
-        function wrapText(context, text, maxWidth) {
-            const paragraphs = text.split('\n');
-            const lines = [];
-            paragraphs.forEach(paragraph => {
-                const words = paragraph.split(' ');
-                let line = '';
-                for (let n = 0; n < words.length; n++) {
-                    const testLine = line + (line ? ' ' : '') + words[n];
-                    const metrics = context.measureText(testLine);
-                    if (metrics.width > maxWidth && line !== '') {
-                        lines.push(line);
-                        line = words[n];
-                    } else {
-                        line = testLine;
-                    }
-                }
-                if (line) lines.push(line);
+        // Başlangıçta UI'ı doldur
+        function initUI() {
+            const select = document.getElementById('occasionSelect');
+            OCCASIONS.forEach(occ => {
+                const opt = document.createElement('option');
+                opt.value = occ.id;
+                opt.textContent = occ.name;
+                select.appendChild(opt);
             });
-            return lines;
-        }
 
-        // Görseli kaplayacak şekilde (cover) çizme ve konum/zoom uygulama
-        function drawImageWithTransform(img, targetX, targetY, targetW, targetH) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(targetX, targetY, targetW, targetH);
-            ctx.clip();
-
-            // Filtreler
-            ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturate}%) grayscale(${state.grayscale}%) sepia(${state.sepia}%) blur(${state.blur}px)`;
-
-            const imgRatio = img.width / img.height;
-            const targetRatio = targetW / targetH;
-            let drawW, drawH;
-
-            if (imgRatio > targetRatio) {
-                drawH = targetH;
-                drawW = targetH * imgRatio;
-            } else {
-                drawW = targetW;
-                drawH = targetW / imgRatio;
-            }
-
-            drawW *= state.zoom;
-            drawH *= state.zoom;
-
-            const shiftX = (state.offsetX / 100) * (targetW * 0.5);
-            const shiftY = (state.offsetY / 100) * (targetH * 0.5);
-
-            const drawX = targetX + (targetW - drawW) / 2 + shiftX;
-            const drawY = targetY + (targetH - drawH) / 2 + shiftY;
-
-            ctx.drawImage(img, drawX, drawY, drawW, drawH);
-            ctx.restore();
-        }
-
-        // Dekoratif Arka Plan (Fotoğraf yoksa)
-        function drawDefaultBackground(w, h, pal) {
-            const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, pal.bg1);
-            grad.addColorStop(1, pal.bg2);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
-
-            // Hafif geometrik parıltı efektleri
-            ctx.save();
-            const radGrad = ctx.createRadialGradient(w * 0.85, h * 0.15, 10, w * 0.85, h * 0.15, w * 0.6);
-            radGrad.addColorStop(0, state.accentColor + '33');
-            radGrad.addColorStop(1, 'transparent');
-            ctx.fillStyle = radGrad;
-            ctx.fillRect(0, 0, w, h);
-
-            const radGrad2 = ctx.createRadialGradient(w * 0.15, h * 0.85, 10, w * 0.15, h * 0.85, w * 0.5);
-            radGrad2.addColorStop(0, 'rgba(255,255,255,0.06)');
-            radGrad2.addColorStop(1, 'transparent');
-            ctx.fillStyle = radGrad2;
-            ctx.fillRect(0, 0, w, h);
-            ctx.restore();
-        }
-
-        // Köşe Çerçevesi Çizimi
-        function drawCornerFrame(w, h, pad, color) {
-            const len = Math.min(w, h) * 0.06;
-            ctx.save();
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 4;
-
-            // Sol üst
-            ctx.beginPath();
-            ctx.moveTo(pad, pad + len);
-            ctx.lineTo(pad, pad);
-            ctx.lineTo(pad + len, pad);
-            ctx.stroke();
-
-            // Sağ üst
-            ctx.beginPath();
-            ctx.moveTo(w - pad - len, pad);
-            ctx.lineTo(w - pad, pad);
-            ctx.lineTo(w - pad, pad + len);
-            ctx.stroke();
-
-            // Sol alt
-            ctx.beginPath();
-            ctx.moveTo(pad, h - pad - len);
-            ctx.lineTo(pad, h - pad);
-            ctx.lineTo(pad + len, h - pad);
-            ctx.stroke();
-
-            // Sağ alt
-            ctx.beginPath();
-            ctx.moveTo(w - pad - len, h - pad);
-            ctx.lineTo(w - pad, h - pad);
-            ctx.lineTo(w - pad, h - pad - len);
-            ctx.stroke();
-
-            ctx.restore();
-        }
-
-        // ANA ÇİZİM FONKSİYONU
-        function renderCanvas() {
-            const fmt = FORMATS[state.format];
-            canvas.width = fmt.width;
-            canvas.height = fmt.height;
-            document.getElementById('canvasMeta').textContent = fmt.label;
-
-            const w = canvas.width;
-            const h = canvas.height;
-            const pal = PALETTES[state.palette];
-            const baseScale = Math.min(w, h) / 1080;
-
-            // 1. Arka Plan / Fotoğraf
-            if (state.photo && state.photoMode === 'background') {
-                drawImageWithTransform(state.photo, 0, 0, w, h);
-            } else {
-                drawDefaultBackground(w, h, pal);
-            }
-
-            // 2. Karartma (Overlay)
-            if (state.layout === 'dark' || state.layout === 'minimal') {
-                ctx.fillStyle = `rgba(${pal.overlayColor}, ${state.overlayOpacity})`;
-                ctx.fillRect(0, 0, w, h);
-            } else if (state.layout === 'editorial') {
-                ctx.fillStyle = `rgba(${pal.overlayColor}, ${Math.max(0.25, state.overlayOpacity)})`;
-                ctx.fillRect(0, 0, w, h);
-                const borderPad = 56 * baseScale;
-                ctx.strokeStyle = state.accentColor + '99';
-                ctx.lineWidth = 3 * baseScale;
-                ctx.strokeRect(borderPad, borderPad, w - borderPad * 2, h - borderPad * 2);
-            } else if (state.layout === 'bottomBand') {
-                ctx.fillStyle = `rgba(${pal.overlayColor}, ${state.overlayOpacity * 0.45})`;
-                ctx.fillRect(0, 0, w, h);
-                const bandH = h * (state.format === 'banner' ? 0.48 : 0.36);
-                ctx.fillStyle = `rgba(${pal.overlayColor}, 0.92)`;
-                ctx.fillRect(0, h - bandH, w, bandH);
-                ctx.fillStyle = state.accentColor;
-                ctx.fillRect(0, h - bandH, w, 8 * baseScale);
-            }
-
-            // 2.5 Vinyet (Kenar Karartma) Efekti
-            if (state.vignette > 0) {
-                const vGrad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72);
-                vGrad.addColorStop(0, 'rgba(0,0,0,0)');
-                vGrad.addColorStop(1, `rgba(0,0,0,${(state.vignette / 100) * 0.85})`);
-                ctx.fillStyle = vGrad;
-                ctx.fillRect(0, 0, w, h);
-            }
-
-            // 2.6 Konuya Özel Dekoratif Parıltı / Yıldız Deseni
-            if (state.decor === 'stars' || state.decor === 'sparkle') {
-                ctx.save();
-                ctx.fillStyle = state.decor === 'sparkle' ? 'rgba(255,255,255,0.45)' : (state.accentColor + '66');
-                const spots = [[0.1,0.12],[0.9,0.14],[0.15,0.84],[0.88,0.82],[0.08,0.48],[0.92,0.5]];
-                spots.forEach(([sx, sy], idx) => {
-                    const r = (idx % 2 === 0 ? 10 : 6) * baseScale;
-                    ctx.beginPath();
-                    ctx.arc(w * sx, h * sy, r, 0, Math.PI * 2);
-                    ctx.fill();
+            const paletteContainer = document.getElementById('paletteContainer');
+            Object.entries(PALETTES).forEach(([key, pal]) => {
+                const btn = document.createElement('button');
+                btn.className = `palette-btn h-10 rounded-xl border-2 transition flex items-center justify-center overflow-hidden ${key === state.paletteId ? 'border-white scale-105' : 'border-transparent opacity-80 hover:opacity-100'}`;
+                btn.style.background = `linear-gradient(135deg, ${pal.bg1} 0%, ${pal.bg2} 60%, ${pal.accent} 100%)`;
+                btn.title = pal.name;
+                btn.dataset.palette = key;
+                btn.addEventListener('click', () => {
+                    state.paletteId = key;
+                    state.accentColor = pal.accent;
+                    document.getElementById('accentColorPicker').value = pal.accent;
+                    updateActivePaletteUI();
+                    render();
                 });
-                ctx.restore();
-            }
+                paletteContainer.appendChild(btn);
+            });
 
-            // 3. Çerçeveli Odak Fotoğrafı (photoMode === 'framed')
-            let contentTopOffset = 0;
-            if (state.photo && state.photoMode === 'framed') {
-                const frameW = w * 0.68;
-                const frameH = state.format === 'story' ? h * 0.36 : h * 0.44;
-                const frameX = (w - frameW) / 2;
-                const frameY = state.format === 'banner' ? 50 * baseScale : 90 * baseScale;
+            syncInputsFromState();
+            render();
+        }
 
-                ctx.save();
-                ctx.shadowColor = 'rgba(0,0,0,0.45)';
-                ctx.shadowBlur = 35;
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(frameX - 10, frameY - 10, frameW + 20, frameH + 20);
-                ctx.restore();
-
-                drawImageWithTransform(state.photo, frameX, frameY, frameW, frameH);
-                ctx.strokeStyle = state.accentColor;
-                ctx.lineWidth = 4 * baseScale;
-                ctx.strokeRect(frameX, frameY, frameW, frameH);
-
-                contentTopOffset = frameY + frameH;
-            }
-
-            // 4. Köşe Çerçevesi (Dekoratif Toggle)
-            if (state.showFrame && state.layout !== 'editorial') {
-                drawCornerFrame(w, h, 42 * baseScale, state.accentColor);
-            }
-
-            // 5. Metin Konumlandırma
-            const padX = (state.layout === 'editorial' ? 110 : 88) * baseScale;
-            const maxTextWidth = w - padX * 2;
-
-            let textX = w / 2;
-            if (state.textAlign === 'left') textX = padX;
-            if (state.textAlign === 'right') textX = w - padX;
-            ctx.textAlign = state.textAlign;
-            ctx.textBaseline = 'top';
-
-            const titleSize = Math.round(74 * baseScale * state.fontSizeScale);
-            const subSize = Math.round(32 * baseScale);
-            const badgeSize = Math.round(24 * baseScale);
-            const brandSize = Math.round(22 * baseScale);
-
-            // Satırları hesapla
-            ctx.font = `700 ${titleSize}px ${state.fontFamily}`;
-            const titleLines = wrapText(ctx, state.title, maxTextWidth);
-
-            ctx.font = `400 ${subSize}px 'Inter', sans-serif`;
-            const subLines = wrapText(ctx, state.subtitle, maxTextWidth);
-
-            const badgeH = (state.showBadge && state.date.trim() !== '') ? (badgeSize + 24 * baseScale + 28 * baseScale) : 0;
-            const titleH = titleLines.length * (titleSize * 1.18);
-            const dividerH = state.showDivider ? (42 * baseScale) : (18 * baseScale);
-            const subH = subLines.length * (subSize * 1.45);
-            const totalTextH = badgeH + titleH + dividerH + subH;
-
-            let curY;
-            if (state.photo && state.photoMode === 'framed') {
-                const availH = h - contentTopOffset - (90 * baseScale);
-                curY = contentTopOffset + Math.max(30 * baseScale, (availH - totalTextH) / 2);
-            } else if (state.layout === 'bottomBand') {
-                const bandH = h * (state.format === 'banner' ? 0.48 : 0.36);
-                curY = (h - bandH) + Math.max(24 * baseScale, (bandH - totalTextH) / 2);
-            } else {
-                curY = (h - totalTextH) / 2;
-            }
-
-            // 6. Tarih Rozeti
-            if (state.showBadge && state.date.trim() !== '') {
-                ctx.font = `700 ${badgeSize}px 'Inter', sans-serif`;
-                const badgeText = state.date.toUpperCase();
-                const metrics = ctx.measureText(badgeText);
-                const bw = metrics.width + 44 * baseScale;
-                const bh = badgeSize + 24 * baseScale;
-                let bx = textX - bw / 2;
-                if (state.textAlign === 'left') bx = textX;
-                if (state.textAlign === 'right') bx = textX - bw;
-
-                ctx.save();
-                ctx.fillStyle = state.accentColor;
-                ctx.beginPath();
-                if (ctx.roundRect) {
-                    ctx.roundRect(bx, curY, bw, bh, bh / 2);
+        function updateActivePaletteUI() {
+            document.querySelectorAll('.palette-btn').forEach(btn => {
+                if (btn.dataset.palette === state.paletteId) {
+                    btn.classList.add('border-white', 'scale-105');
+                    btn.classList.remove('border-transparent', 'opacity-80');
                 } else {
-                    ctx.rect(bx, curY, bw, bh);
+                    btn.classList.remove('border-white', 'scale-105');
+                    btn.classList.add('border-transparent', 'opacity-80');
                 }
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(badgeText, bx + bw / 2, curY + bh / 2 + 1);
-                ctx.restore();
-
-                curY += bh + 28 * baseScale;
-            }
-
-            // 7. Ana Başlık
-            ctx.save();
-            ctx.font = `800 ${titleSize}px ${state.fontFamily}`;
-            ctx.fillStyle = pal.text;
-            ctx.textAlign = state.textAlign;
-            ctx.textBaseline = 'top';
-            ctx.shadowColor = 'rgba(0,0,0,0.65)';
-            ctx.shadowBlur = 24 * baseScale;
-            ctx.shadowOffsetY = 6 * baseScale;
-            titleLines.forEach(line => {
-                ctx.fillText(line, textX, curY);
-                curY += titleSize * 1.24;
             });
-            ctx.restore();
-
-            // 8. İnce Ayraç Çizgisi
-            if (state.showDivider) {
-                curY += 14 * baseScale;
-                const divW = 120 * baseScale;
-                let dX = textX - divW / 2;
-                if (state.textAlign === 'left') dX = textX;
-                if (state.textAlign === 'right') dX = textX - divW;
-                ctx.fillStyle = state.accentColor;
-                ctx.fillRect(dX, curY, divW, 5 * baseScale);
-                curY += 28 * baseScale;
-            } else {
-                curY += 18 * baseScale;
-            }
-
-            // 9. Alt Mesaj
-            ctx.font = `400 ${subSize}px 'Inter', sans-serif`;
-            ctx.fillStyle = pal.subtext;
-            subLines.forEach(line => {
-                ctx.fillText(line, textX, curY);
-                curY += subSize * 1.45;
-            });
-
-            // 10. Marka / İmza
-            if (state.brand.trim() !== '') {
-                ctx.font = `600 ${brandSize}px 'Inter', sans-serif`;
-                ctx.fillStyle = 'rgba(255,255,255,0.82)';
-                ctx.textAlign = 'center';
-                ctx.fillText(state.brand, w / 2, h - (state.layout === 'editorial' ? 92 : 68) * baseScale);
-            }
         }
 
-        // --- UI Başlatma ve Event Listener'lar ---
-
-        // Önemli günleri select'e doldur
-        const occasionSelect = document.getElementById('occasionSelect');
-        OCCASIONS.forEach(occ => {
-            const opt = document.createElement('option');
-            opt.value = occ.id;
-            opt.textContent = occ.name;
-            occasionSelect.appendChild(opt);
-        });
-
-        // Renk paleti butonlarını oluştur
-        const paletteContainer = document.getElementById('paletteContainer');
-        Object.keys(PALETTES).forEach(key => {
-            const p = PALETTES[key];
-            const btn = document.createElement('button');
-            btn.className = `palette-btn h-10 rounded-xl border-2 transition transform hover:scale-105 ${key === state.palette ? 'border-white ring-2 ring-indigo-500' : 'border-slate-700'}`;
-            btn.title = p.name;
-            btn.style.background = `linear-gradient(135deg, ${p.bg1}, ${p.accent})`;
-            btn.dataset.palette = key;
-            btn.addEventListener('click', () => {
-                state.palette = key;
-                state.accentColor = p.accent;
-                document.getElementById('accentColorPicker').value = p.accent;
-                document.querySelectorAll('.palette-btn').forEach(b => b.className = 'palette-btn h-10 rounded-xl border-2 border-slate-700 transition transform hover:scale-105');
-                btn.className = 'palette-btn h-10 rounded-xl border-2 border-white ring-2 ring-indigo-500 transition transform hover:scale-105';
-                renderCanvas();
-            });
-            paletteContainer.appendChild(btn);
-        });
-
-        // Başlangıç input değerleri
-        document.getElementById('dateInput').value = state.date;
-        document.getElementById('titleInput').value = state.title;
-        document.getElementById('subtitleInput').value = state.subtitle;
-
-        // Sekme değiştirme
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => {
-                    b.classList.remove('active', 'bg-slate-800', 'text-white');
-                    b.classList.add('text-slate-400');
-                });
-                btn.classList.add('active', 'bg-slate-800', 'text-white');
-                btn.classList.remove('text-slate-400');
-
-                document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-                document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
-            });
-        });
-
-        // Önemli gün değişimi
-        occasionSelect.addEventListener('change', (e) => {
-            const occ = OCCASIONS.find(o => o.id === e.target.value);
-            if (!occ) return;
-            state.occasion = occ.id;
-            state.date = occ.date;
-            state.title = occ.title;
-            state.subtitle = occ.subtitle;
-
-            document.getElementById('dateInput').value = state.date;
+        function syncInputsFromState() {
+            document.getElementById('occasionSelect').value = state.occasionId;
+            document.getElementById('dateInput').value = state.dateText;
             document.getElementById('titleInput').value = state.title;
             document.getElementById('subtitleInput').value = state.subtitle;
+            document.getElementById('brandInput').value = state.brandText;
+            document.getElementById('accentColorPicker').value = state.accentColor;
+            document.getElementById('fontSelect').value = state.fontFamily;
+            document.getElementById('fontSizeSlider').value = state.fontSizeScale;
+            document.getElementById('fontSizeVal').textContent = state.fontSizeScale + '%';
 
-            applyTopicStyle(occ, state.title + ' ' + state.subtitle);
-            renderCanvas();
-            showToast(`"${occ.name}" için görsel otomatik düzenlendi.`);
-        });
-
-        // Manuel "Konuya Göre Otomatik Düzenle" butonu
-        document.getElementById('autoStyleBtn').addEventListener('click', () => {
-            const occ = OCCASIONS.find(o => o.id === state.occasion);
-            applyTopicStyle(occ, state.title + ' ' + state.subtitle + ' ' + state.date);
-            renderCanvas();
-            showToast('Fotoğraf ve renkler konuya göre optimize edildi!');
-        });
-
-        // UI Filtre Slider'larını State ile Senkronize Et
-        function syncFilterUI() {
             document.getElementById('overlaySlider').value = Math.round(state.overlayOpacity * 100);
             document.getElementById('overlayVal').textContent = Math.round(state.overlayOpacity * 100) + '%';
             document.getElementById('vignetteSlider').value = state.vignette;
@@ -1036,55 +680,325 @@
             document.getElementById('sepiaVal').textContent = state.sepia + '%';
             document.getElementById('blurSlider').value = state.blur;
             document.getElementById('blurVal').textContent = state.blur + 'px';
+
+            updateActivePaletteUI();
         }
 
-        // Konuya veya Anahtar Kelimeye Göre Otomatik Stil Uygula
-        function applyTopicStyle(occ, customText = '') {
-            const text = (customText || '').toLowerCase();
-            if (occ && occ.id !== 'ozel' && occ.filters) {
-                Object.assign(state, occ.filters);
-                state.decor = occ.decor || 'none';
-                state.palette = occ.palette;
-                state.accentColor = PALETTES[occ.palette].accent;
-            } else if (text.includes('anma') || text.includes('vefat') || text.includes('saygı') || text.includes('yas')) {
-                Object.assign(state, { brightness: 92, contrast: 125, saturate: 0, grayscale: 100, sepia: 0, overlayOpacity: 0.55, vignette: 70, decor: 'none', palette: 'monochrome', accentColor: PALETTES.monochrome.accent });
-            } else if (text.includes('doğa') || text.includes('çevre') || text.includes('yeşil') || text.includes('orman')) {
-                Object.assign(state, { brightness: 108, contrast: 112, saturate: 135, grayscale: 0, sepia: 0, overlayOpacity: 0.35, vignette: 20, decor: 'none', palette: 'emerald', accentColor: PALETTES.emerald.accent });
-            } else if (text.includes('kutlama') || text.includes('doğum') || text.includes('tebrik') || text.includes('mezuniyet')) {
-                Object.assign(state, { brightness: 110, contrast: 112, saturate: 125, grayscale: 0, sepia: 5, overlayOpacity: 0.4, vignette: 30, decor: 'sparkle', palette: 'goldNavy', accentColor: PALETTES.goldNavy.accent });
-            } else if (text.includes('aşk') || text.includes('sevgi') || text.includes('kadın') || text.includes('anne')) {
-                Object.assign(state, { brightness: 110, contrast: 102, saturate: 115, grayscale: 0, sepia: 8, overlayOpacity: 0.38, vignette: 25, decor: 'sparkle', palette: 'pastel', accentColor: PALETTES.pastel.accent });
-            } else if (occ && occ.filters) {
-                Object.assign(state, occ.filters);
-                state.decor = occ.decor || 'none';
+        // Metni satırlara bölme (Word Wrap)
+        function wrapText(context, text, maxWidth) {
+            const words = (text || '').split(/\s+/);
+            const lines = [];
+            let currentLine = '';
+
+            for (let i = 0; i < words.length; i++) {
+                const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
+                const metrics = context.measureText(testLine);
+                if (metrics.width > maxWidth && currentLine) {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                } else {
+                    currentLine = testLine;
+                }
             }
-            document.getElementById('accentColorPicker').value = state.accentColor;
-            syncFilterUI();
+            if (currentLine) lines.push(currentLine);
+            return lines;
         }
 
-        // Metin inputları
-        document.getElementById('dateInput').addEventListener('input', e => { state.date = e.target.value; renderCanvas(); });
-        document.getElementById('titleInput').addEventListener('input', e => { state.title = e.target.value; renderCanvas(); });
-        document.getElementById('subtitleInput').addEventListener('input', e => { state.subtitle = e.target.value; renderCanvas(); });
-        document.getElementById('brandInput').addEventListener('input', e => { state.brand = e.target.value; renderCanvas(); });
+        // Görsel çizim (Cover / Zoom / Offset destekli)
+        function drawImageCover(img, x, y, w, h) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, w, h);
+            ctx.clip();
 
-        // Fotoğraf Yükleme (Tıkla + Sürükle Bırak)
+            ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturate}%) grayscale(${state.grayscale}%) sepia(${state.sepia}%) blur(${state.blur}px)`;
+
+            const imgRatio = img.width / img.height;
+            const boxRatio = w / h;
+            let drawW, drawH;
+
+            if (imgRatio > boxRatio) {
+                drawH = h;
+                drawW = h * imgRatio;
+            } else {
+                drawW = w;
+                drawH = w / imgRatio;
+            }
+
+            const scale = state.zoom / 100;
+            drawW *= scale;
+            drawH *= scale;
+
+            const shiftX = (state.offsetX / 100) * (w * 0.5);
+            const shiftY = (state.offsetY / 100) * (h * 0.5);
+
+            const drawX = x + (w - drawW) / 2 + shiftX;
+            const drawY = y + (h - drawH) / 2 + shiftY;
+
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            ctx.restore();
+        }
+
+        // Dekoratif Yıldız / Parıltı Çizimi
+        function drawDecor(w, h) {
+            if (state.decor === 'none') return;
+            ctx.save();
+            ctx.fillStyle = state.accentColor;
+            ctx.globalAlpha = 0.28;
+            const positions = [
+                [0.12, 0.16, 12], [0.88, 0.18, 10], [0.15, 0.82, 9],
+                [0.85, 0.78, 14], [0.22, 0.25, 6], [0.78, 0.28, 7]
+            ];
+            positions.forEach(([px, py, size]) => {
+                ctx.beginPath();
+                ctx.arc(w * px, h * py, size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        // Ana Canvas Render Fonksiyonu
+        function render() {
+            const fmt = FORMATS[state.format];
+            canvas.width = fmt.width;
+            canvas.height = fmt.height;
+            document.getElementById('canvasMeta').textContent = fmt.label;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const pal = PALETTES[state.paletteId];
+
+            // 1. Arka Plan Degrade
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, pal.bg1);
+            grad.addColorStop(1, pal.bg2);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Fotoğraf (Arka Plan Modu)
+            if (state.image && state.photoMode === 'background') {
+                drawImageCover(state.image, 0, 0, w, h);
+                ctx.fillStyle = `${pal.overlay}${state.overlayOpacity})`;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // 3. Dekoratif Öğeler
+            drawDecor(w, h);
+
+            // 4. Vinyet Efekti
+            if (state.vignette > 0) {
+                const rad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72);
+                rad.addColorStop(0, 'rgba(0,0,0,0)');
+                rad.addColorStop(1, `rgba(0,0,0,${state.vignette / 100})`);
+                ctx.fillStyle = rad;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // 5. Fotoğraf (Çerçeveli Odak Modu)
+            let framedBottomY = null;
+            if (state.image && state.photoMode === 'framed') {
+                const fw = w * 0.72;
+                const fh = h * (state.format === 'story' ? 0.36 : state.format === 'banner' ? 0.44 : 0.40);
+                const fx = (w - fw) / 2;
+                const fy = h * 0.10;
+                ctx.save();
+                ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                ctx.shadowBlur = 32;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(fx - 10, fy - 10, fw + 20, fh + 20);
+                ctx.restore();
+                drawImageCover(state.image, fx, fy, fw, fh);
+                ctx.strokeStyle = state.accentColor;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(fx - 10, fy - 10, fw + 20, fh + 20);
+                framedBottomY = fy + fh + 60;
+            }
+
+            // 6. Yerleşim Şablonuna Göre Çerçeve / Bant
+            const pad = Math.min(w, h) * 0.065;
+            if (state.showFrame) {
+                ctx.save();
+                ctx.strokeStyle = state.accentColor;
+                ctx.lineWidth = state.layout === 'editorial' ? 4 : 2.5;
+                ctx.globalAlpha = 0.75;
+                if (state.layout === 'editorial') {
+                    ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+                } else {
+                    const c = 48;
+                    // Köşe çizgileri
+                    ctx.beginPath();
+                    ctx.moveTo(pad, pad + c); ctx.lineTo(pad, pad); ctx.lineTo(pad + c, pad);
+                    ctx.moveTo(w - pad - c, pad); ctx.lineTo(w - pad, pad); ctx.lineTo(w - pad, pad + c);
+                    ctx.moveTo(pad, h - pad - c); ctx.lineTo(pad, h - pad); ctx.lineTo(pad + c, h - pad);
+                    ctx.moveTo(w - pad - c, h - pad); ctx.lineTo(w - pad, h - pad); ctx.lineTo(w - pad, h - pad - c);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            if (state.layout === 'bottomBand') {
+                ctx.fillStyle = 'rgba(0,0,0,0.55)';
+                ctx.fillRect(0, h * 0.62, w, h * 0.38);
+                ctx.fillStyle = state.accentColor;
+                ctx.fillRect(0, h * 0.62, w, 6);
+            }
+
+            // 7. Metin Yerleşimi Hesaplama
+            const alignX = state.textAlign === 'left' ? pad * 1.6 : state.textAlign === 'right' ? w - pad * 1.6 : w / 2;
+            const maxTextW = w - pad * 3.2;
+            ctx.textAlign = state.textAlign;
+            ctx.textBaseline = 'middle';
+
+            const baseTitleSize = Math.round((state.format === 'banner' ? 54 : 68) * (state.fontSizeScale / 100));
+            const subSize = Math.round(state.format === 'banner' ? 24 : 28);
+
+            ctx.font = `800 ${baseTitleSize}px ${state.fontFamily}`;
+            const titleLines = wrapText(ctx, state.title, maxTextW);
+            const titleLineH = baseTitleSize * 1.24;
+
+            ctx.font = `400 ${subSize}px 'Inter', sans-serif`;
+            const subLines = wrapText(ctx, state.subtitle, maxTextW * 0.9);
+            const subLineH = subSize * 1.45;
+
+            let centerY = h * 0.5;
+            if (state.layout === 'bottomBand') centerY = h * 0.79;
+            if (framedBottomY !== null) centerY = framedBottomY + (h - framedBottomY) * 0.45;
+
+            const totalBlockH = titleLines.length * titleLineH + subLines.length * subLineH + (state.showBadge ? 64 : 0) + (state.showDivider ? 36 : 0);
+            let curY = centerY - totalBlockH / 2;
+
+            // Tarih Rozeti
+            if (state.showBadge && state.dateText.trim()) {
+                ctx.save();
+                ctx.font = `700 22px 'Inter', sans-serif`;
+                const bw = ctx.measureText(state.dateText.toUpperCase()).width + 44;
+                const bh = 44;
+                const bx = state.textAlign === 'left' ? alignX : state.textAlign === 'right' ? alignX - bw : alignX - bw / 2;
+                ctx.fillStyle = state.accentColor;
+                ctx.beginPath();
+                ctx.roundRect(bx, curY, bw, bh, 999);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.fillText(state.dateText.toUpperCase(), bx + bw / 2, curY + bh / 2 + 1);
+                ctx.restore();
+                curY += bh + 34;
+            }
+
+            // Ana Başlık
+            ctx.save();
+            ctx.font = `800 ${baseTitleSize}px ${state.fontFamily}`;
+            ctx.fillStyle = pal.text;
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 4;
+            titleLines.forEach(line => {
+                ctx.fillText(line, alignX, curY + titleLineH / 2);
+                curY += titleLineH;
+            });
+            ctx.restore();
+
+            // Ayraç Çizgisi
+            if (state.showDivider) {
+                curY += 12;
+                ctx.fillStyle = state.accentColor;
+                const dw = 90;
+                const dx = state.textAlign === 'left' ? alignX : state.textAlign === 'right' ? alignX - dw : alignX - dw / 2;
+                ctx.fillRect(dx, curY, dw, 5);
+                curY += 28;
+            } else {
+                curY += 14;
+            }
+
+            // Alt Mesaj
+            ctx.save();
+            ctx.font = `400 ${subSize}px 'Inter', sans-serif`;
+            ctx.fillStyle = pal.subtext;
+            ctx.shadowColor = 'rgba(0,0,0,0.35)';
+            ctx.shadowBlur = 10;
+            subLines.forEach(line => {
+                ctx.fillText(line, alignX, curY + subLineH / 2);
+                curY += subLineH;
+            });
+            ctx.restore();
+
+            // Kurum / İmza
+            if (state.brandText.trim()) {
+                ctx.save();
+                ctx.font = `600 22px 'Inter', sans-serif`;
+                ctx.fillStyle = pal.text;
+                ctx.globalAlpha = 0.85;
+                ctx.textAlign = 'center';
+                ctx.fillText(state.brandText.trim(), w / 2, h - pad * 0.65);
+                ctx.restore();
+            }
+        }
+
+        // Konuya Göre Otomatik Stil Uygula
+        function applyOccasionPreset(id) {
+            const occ = OCCASIONS.find(o => o.id === id);
+            if (!occ) return;
+            state.occasionId = occ.id;
+            state.dateText = occ.date;
+            state.title = occ.title;
+            state.subtitle = occ.subtitle;
+            state.paletteId = occ.palette;
+            state.accentColor = PALETTES[occ.palette].accent;
+            state.decor = occ.decor;
+            Object.assign(state, occ.filters);
+            syncInputsFromState();
+            render();
+        }
+
+        // Sekme Geçişleri
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-slate-800', 'text-white');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('active', 'bg-slate-800', 'text-white');
+                btn.classList.remove('text-slate-400');
+
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        // İçerik Eventleri
+        document.getElementById('occasionSelect').addEventListener('change', (e) => applyOccasionPreset(e.target.value));
+        document.getElementById('autoStyleBtn').addEventListener('click', () => {
+            applyOccasionPreset(state.occasionId);
+            showToast('Konuya uygun stil uygulandı!');
+        });
+        document.getElementById('dateInput').addEventListener('input', (e) => { state.dateText = e.target.value; render(); });
+        document.getElementById('titleInput').addEventListener('input', (e) => { state.title = e.target.value; render(); });
+        document.getElementById('subtitleInput').addEventListener('input', (e) => { state.subtitle = e.target.value; render(); });
+        document.getElementById('brandInput').addEventListener('input', (e) => { state.brandText = e.target.value; render(); });
+
+        // Fotoğraf Yükleme
         const dropZone = document.getElementById('dropZone');
         const imageUpload = document.getElementById('imageUpload');
-        const removePhotoBtn = document.getElementById('removePhotoBtn');
+        dropZone.addEventListener('click', () => imageUpload.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-indigo-500'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-indigo-500'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-indigo-500');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+        });
+        imageUpload.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+        });
 
-        function handleFile(file) {
-            if (!file || !file.type.startsWith('image/')) {
-                showToast('Lütfen geçerli bir görsel dosyası seçin.');
-                return;
-            }
+        function handleImageFile(file) {
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
-                    state.photo = img;
-                    removePhotoBtn.classList.remove('hidden');
-                    renderCanvas();
+                    state.image = img;
+                    document.getElementById('removePhotoBtn').classList.remove('hidden');
+                    render();
                     showToast('Fotoğraf başarıyla yüklendi!');
                 };
                 img.src = ev.target.result;
@@ -1092,207 +1006,151 @@
             reader.readAsDataURL(file);
         }
 
-        dropZone.addEventListener('click', () => imageUpload.click());
-        imageUpload.addEventListener('change', e => handleFile(e.target.files[0]));
-        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-indigo-500', 'bg-indigo-500/10'); });
-        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10'); });
-        dropZone.addEventListener('drop', e => {
-            e.preventDefault();
-            dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10');
-            handleFile(e.dataTransfer.files[0]);
-        });
-        removePhotoBtn.addEventListener('click', () => {
-            state.photo = null;
+        document.getElementById('removePhotoBtn').addEventListener('click', () => {
+            state.image = null;
             imageUpload.value = '';
-            removePhotoBtn.classList.add('hidden');
-            renderCanvas();
-            showToast('Fotoğraf kaldırıldı.');
+            document.getElementById('removePhotoBtn').classList.add('hidden');
+            render();
         });
 
-        // Fotoğraf Modu
+        // Fotoğraf Mod ve Kaydırma
         document.querySelectorAll('.photo-mode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.photo-mode-btn').forEach(b => {
-                    b.className = 'photo-mode-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+                    b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-indigo-200');
+                    b.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-300');
                 });
-                btn.className = 'photo-mode-btn active py-2 px-3 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-500/20 text-indigo-200 transition';
+                btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-indigo-200');
+                btn.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-300');
                 state.photoMode = btn.dataset.mode;
-                renderCanvas();
+                render();
             });
         });
 
-        // Zoom ve Konum Slider'ları
-        document.getElementById('zoomSlider').addEventListener('input', e => {
-            state.zoom = e.target.value / 100;
-            document.getElementById('zoomVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('offsetXSlider').addEventListener('input', e => {
-            state.offsetX = Number(e.target.value);
-            document.getElementById('offsetXVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('offsetYSlider').addEventListener('input', e => {
-            state.offsetY = Number(e.target.value);
-            document.getElementById('offsetYVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
+        const bindSlider = (id, valId, key, suffix = '%', transform = (v) => v) => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', (e) => {
+                const raw = parseFloat(e.target.value);
+                state[key] = transform(raw);
+                document.getElementById(valId).textContent = raw + suffix;
+                render();
+            });
+        };
+
+        bindSlider('zoomSlider', 'zoomVal', 'zoom');
+        bindSlider('offsetXSlider', 'offsetXVal', 'offsetX');
+        bindSlider('offsetYSlider', 'offsetYVal', 'offsetY');
+        bindSlider('fontSizeSlider', 'fontSizeVal', 'fontSizeScale');
+        bindSlider('overlaySlider', 'overlayVal', 'overlayOpacity', '%', v => v / 100);
+        bindSlider('vignetteSlider', 'vignetteVal', 'vignette');
+        bindSlider('brightnessSlider', 'brightnessVal', 'brightness');
+        bindSlider('contrastSlider', 'contrastVal', 'contrast');
+        bindSlider('saturateSlider', 'saturateVal', 'saturate');
+        bindSlider('grayscaleSlider', 'grayscaleVal', 'grayscale');
+        bindSlider('sepiaSlider', 'sepiaVal', 'sepia');
+        bindSlider('blurSlider', 'blurVal', 'blur', 'px');
+
         document.getElementById('resetTransformBtn').addEventListener('click', () => {
-            state.zoom = 1; state.offsetX = 0; state.offsetY = 0;
-            document.getElementById('zoomSlider').value = 100;
-            document.getElementById('offsetXSlider').value = 0;
-            document.getElementById('offsetYSlider').value = 0;
-            document.getElementById('zoomVal').textContent = '100%';
-            document.getElementById('offsetXVal').textContent = '0%';
-            document.getElementById('offsetYVal').textContent = '0%';
-            renderCanvas();
+            state.zoom = 100; state.offsetX = 0; state.offsetY = 0;
+            document.getElementById('zoomSlider').value = 100; document.getElementById('zoomVal').textContent = '100%';
+            document.getElementById('offsetXSlider').value = 0; document.getElementById('offsetXVal').textContent = '0%';
+            document.getElementById('offsetYSlider').value = 0; document.getElementById('offsetYVal').textContent = '0%';
+            render();
         });
 
-        // Format Butonları
-        document.querySelectorAll('.format-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.format-btn').forEach(b => {
-                    b.className = 'format-btn flex flex-col items-center p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-                });
-                btn.className = 'format-btn active flex flex-col items-center p-2.5 rounded-xl border border-indigo-500 bg-indigo-500/20 text-white transition';
-                state.format = btn.dataset.format;
-                renderCanvas();
-            });
-        });
-
-        // Yerleşim Butonları
-        document.querySelectorAll('.layout-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.layout-btn').forEach(b => {
-                    b.className = 'layout-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-                });
-                btn.className = 'layout-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-500/20 text-white transition';
-                state.layout = btn.dataset.layout;
-                renderCanvas();
-            });
-        });
-
-        // Vurgu Rengi
-        document.getElementById('accentColorPicker').addEventListener('input', e => {
-            state.accentColor = e.target.value;
-            renderCanvas();
-        });
-
-        // Tipografi
-        document.getElementById('fontSelect').addEventListener('change', e => { state.fontFamily = e.target.value; renderCanvas(); });
-        document.getElementById('fontSizeSlider').addEventListener('input', e => {
-            state.fontSizeScale = e.target.value / 100;
-            document.getElementById('fontSizeVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.querySelectorAll('.align-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.align-btn').forEach(b => {
-                    b.className = 'align-btn flex-1 rounded-lg flex items-center justify-center py-1 text-slate-400 hover:text-white';
-                });
-                btn.className = 'align-btn active flex-1 rounded-lg flex items-center justify-center py-1 bg-indigo-600 text-white';
-                state.textAlign = btn.dataset.align;
-                renderCanvas();
-            });
-        });
-
-        // Dekoratif Toggle'lar
-        document.getElementById('toggleFrame').addEventListener('change', e => { state.showFrame = e.target.checked; renderCanvas(); });
-        document.getElementById('toggleDivider').addEventListener('change', e => { state.showDivider = e.target.checked; renderCanvas(); });
-        document.getElementById('toggleBadge').addEventListener('change', e => { state.showBadge = e.target.checked; renderCanvas(); });
-
-        // Efekt ve Filtre Slider'ları
-        document.getElementById('overlaySlider').addEventListener('input', e => {
-            state.overlayOpacity = e.target.value / 100;
-            document.getElementById('overlayVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('vignetteSlider').addEventListener('input', e => {
-            state.vignette = Number(e.target.value);
-            document.getElementById('vignetteVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('brightnessSlider').addEventListener('input', e => {
-            state.brightness = Number(e.target.value);
-            document.getElementById('brightnessVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('contrastSlider').addEventListener('input', e => {
-            state.contrast = Number(e.target.value);
-            document.getElementById('contrastVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('saturateSlider').addEventListener('input', e => {
-            state.saturate = Number(e.target.value);
-            document.getElementById('saturateVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('grayscaleSlider').addEventListener('input', e => {
-            state.grayscale = Number(e.target.value);
-            document.getElementById('grayscaleVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('sepiaSlider').addEventListener('input', e => {
-            state.sepia = Number(e.target.value);
-            document.getElementById('sepiaVal').textContent = e.target.value + '%';
-            renderCanvas();
-        });
-        document.getElementById('blurSlider').addEventListener('input', e => {
-            state.blur = Number(e.target.value);
-            document.getElementById('blurVal').textContent = e.target.value + 'px';
-            renderCanvas();
-        });
         document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-            state.brightness = 100; state.contrast = 100; state.saturate = 100; state.grayscale = 0; state.sepia = 0; state.blur = 0; state.overlayOpacity = 0.5; state.vignette = 0;
-            syncFilterUI();
-            renderCanvas();
+            state.brightness = 100; state.contrast = 100; state.saturate = 100;
+            state.grayscale = 0; state.sepia = 0; state.blur = 0;
+            state.overlayOpacity = 0.45; state.vignette = 30;
+            syncInputsFromState();
+            render();
             showToast('Filtreler sıfırlandı.');
         });
 
-        // Rastgele Tasarım Önerisi (Varyasyon)
+        // Format, Şablon, Renk, Tipografi
+        document.querySelectorAll('.format-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.format-btn').forEach(b => {
+                    b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                    b.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                btn.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-300');
+                state.format = btn.dataset.format;
+                render();
+            });
+        });
+
+        document.querySelectorAll('.layout-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.layout-btn').forEach(b => {
+                    b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                    b.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                btn.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-300');
+                state.layout = btn.dataset.layout;
+                render();
+            });
+        });
+
+        document.getElementById('accentColorPicker').addEventListener('input', (e) => {
+            state.accentColor = e.target.value;
+            render();
+        });
+
+        document.getElementById('fontSelect').addEventListener('change', (e) => {
+            state.fontFamily = e.target.value;
+            render();
+        });
+
+        document.querySelectorAll('.align-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.align-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-indigo-600', 'text-white');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('active', 'bg-indigo-600', 'text-white');
+                btn.classList.remove('text-slate-400');
+                state.textAlign = btn.dataset.align;
+                render();
+            });
+        });
+
+        document.getElementById('toggleFrame').addEventListener('change', (e) => { state.showFrame = e.target.checked; render(); });
+        document.getElementById('toggleDivider').addEventListener('change', (e) => { state.showDivider = e.target.checked; render(); });
+        document.getElementById('toggleBadge').addEventListener('change', (e) => { state.showBadge = e.target.checked; render(); });
+
+        // Rastgele Tasarım Öner
         document.getElementById('randomBtn').addEventListener('click', () => {
-            const layouts = ['dark', 'editorial', 'bottomBand', 'minimal'];
             const palKeys = Object.keys(PALETTES);
+            const layouts = ['dark', 'editorial', 'bottomBand', 'minimal'];
             const fonts = ["'Inter', sans-serif", "'Playfair Display', serif", "'Montserrat', sans-serif", "'Cinzel', serif"];
-            const aligns = ['left', 'center', 'right'];
-
+            state.paletteId = palKeys[Math.floor(Math.random() * palKeys.length)];
+            state.accentColor = PALETTES[state.paletteId].accent;
             state.layout = layouts[Math.floor(Math.random() * layouts.length)];
-            state.palette = palKeys[Math.floor(Math.random() * palKeys.length)];
-            state.accentColor = PALETTES[state.palette].accent;
             state.fontFamily = fonts[Math.floor(Math.random() * fonts.length)];
-            state.textAlign = aligns[Math.floor(Math.random() * aligns.length)];
-            state.showFrame = Math.random() > 0.3;
-            state.showDivider = Math.random() > 0.3;
-
-            document.getElementById('accentColorPicker').value = state.accentColor;
-            document.getElementById('fontSelect').value = state.fontFamily;
-            document.getElementById('toggleFrame').checked = state.showFrame;
-            document.getElementById('toggleDivider').checked = state.showDivider;
-
-            renderCanvas();
-            showToast('Yeni tasarım varyasyonu uygulandı!');
+            syncInputsFromState();
+            render();
+            showToast('Yeni tasarım varyasyonu oluşturuldu!');
         });
 
-        // PNG Olarak İndir
+        // PNG İndirme
         document.getElementById('downloadBtn').addEventListener('click', () => {
-            try {
-                const link = document.createElement('a');
-                link.download = `tasarim-${state.occasion}-${state.format}.png`;
-                link.href = canvas.toDataURL('image/png', 1.0);
-                link.click();
-                showToast('Tasarım yüksek çözünürlükte indiriliyor...');
-            } catch (err) {
-                showToast('Görsel indirilirken bir hata oluştu.');
-            }
+            const link = document.createElement('a');
+            link.download = `tasarim-${state.occasionId}-${state.format}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('PNG görseliniz indirildi!');
         });
 
-        // Fontlar yüklendiğinde ve pencere açıldığında ilk çizim
-        window.addEventListener('load', () => {
-            renderCanvas();
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => renderCanvas());
-            }
-        });
+        // Fontlar yüklendikten sonra tekrar çiz
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => render());
+        }
+
+        // Başlat
+        initUI();
     </script>
 </body>
 </html>
